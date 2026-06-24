@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dialog – Account Summary</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary-purple: #692372;
+  --accent-pink: #E6007E;
+  --icon-pink: #B12948;
+  --dark-blue: #122131;
+  --text-muted: #602F3C;
+  --border-color: #5A3F47;
+  --bg-dark-tab: #273647;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#f5f5f7;color:#111;min-height:100vh;font-size:14px;-webkit-font-smoothing: antialiased;}
+a{text-decoration:none;color:inherit;}
+button{font-family:'Inter',sans-serif;cursor:pointer;}
+
+
+.isp-header {
+  width: 100%;
+  height: 90px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f5f5f7; 
+  position: sticky;
+  top: 0;
+  z-index: 1000; 
+  margin-top: 0; 
+  padding-top: 15px;
+  padding-bottom: 5px;
+}
+
+.nav-banner {
+  width: 100%;
+  height: 70px;
+  background: rgba(177, 41, 72, 0.15);
+  backdrop-filter: blur(12px); 
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topnav-hamburger {
+  font-size: 20px;
+  cursor: pointer;
+  color: #333;
+  display: block;
+}
+
+.brand-logo img {
+  width: 110px;
+  height: auto;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: none;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.nav-links a:hover {
+  color: var(--accent-pink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cart-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cart-btn:hover {
+  background: #f5f5f5;
+}
+
+.profile-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #D9D9D9;
+}
+
+.lang-dropdown-wrap { position: relative; }
+.lang-selector {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #222;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+.lang-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);background:white;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.16);min-width:130px;z-index:300;overflow:hidden;}
+.lang-menu.open{display:block;}
+.lang-option{padding:10px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .1s;}
+.lang-option:hover{background:#fbe8ed;}
+.lang-option.active{color:#B12948;font-weight:600;}
+
+/* PAGE LAYOUT ADJUSTMENT */
+.page{display:flex; flex-direction: column; min-height:calc(100vh - 105px);}
+
+/* SIDEBAR */
+.sidebar{display: none; width:100%; padding:20px; background:white; border-bottom:1px solid #eee; position:sticky; top:90px; z-index: 99;} 
+.sidebar.active { display: block; }
+.sidebar-heading{display:flex;align-items:center;gap:8px;color:#BC254B;font-size:15px;font-weight:600;margin-bottom:16px;}
+.sidebar-nav{display:flex;flex-direction:column;gap:2px;}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;color:#444;font-size:13px;font-weight:400;padding:10px 10px;border-radius:8px;transition:background .15s,color .15s;}
+.sidebar-nav a:hover{background:#fbe8ed;color:#B12948;}
+.sidebar-nav a .sicon{font-size:15px;opacity:.75;}
+
+/* MAIN - CENTERED LIKE PACKAGE PAGE */
+.main{flex:1; padding:16px; width:100%; max-width:100%;}
+.timestamp{font-size:12px;color:#888;font-weight:300;text-align:center;margin-bottom:16px;}
+
+/* TOP SECTION */
+.top-section{display:flex; flex-direction: column; gap:24px; align-items:stretch; margin-bottom:24px;}
+
+/* Account card */
+.account-card{width:100%; background:white; border-radius:20px; box-shadow:0 0 18px rgba(0,0,0,0.10); overflow:hidden;}
+.ac-inner{padding:20px;}
+.ac-welcome .wlabel{font-size:12px;color:#888;font-weight:400;}
+.ac-welcome .wname{font-size:16px;font-weight:600;margin-bottom:14px;}
+
+/* Phone dropdown */
+.ac-phone{display:flex;align-items:center;gap:10px;background:white;border-radius:12px;box-shadow:0 0 8px rgba(0,0,0,0.10);padding:12px;margin-bottom:14px;cursor:pointer;position:relative;user-select:none;}
+.ac-phone:hover{background:#fafafa;}
+.ac-phone-icon{width:32px;height:32px;background:#B12948;border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:14px;}
+.ac-phone-info .num{font-size:15px;font-weight:500;}
+.ac-phone-info .status{font-size:11px;font-weight:300;color:#555;display:flex;align-items:center;gap:4px;}
+.dot-green{width:7px;height:7px;background:#0CF900;border-radius:50%;}
+.ac-phone-type{font-size:12px;font-weight:300;color:#666;margin-left:auto;display:flex;align-items:center;gap:4px;}
+.arr{font-size:10px;color:#999;display:inline-block;transition:transform .2s;}
+.arr.open{transform:rotate(180deg);}
+.phone-dropdown{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.16);z-index:300;overflow:hidden;}
+.phone-dropdown.open{display:block;}
+.phone-option{display:flex;align-items:center;gap:10px;padding:12px;font-size:13px;cursor:pointer;transition:background .1s;border-bottom:1px solid #f0f0f0;}
+.phone-option:last-child{border-bottom:none;}
+.phone-option:hover{background:#fbe8ed;}
+.phone-option.selected{color:#B12948;font-weight:600;}
+.phone-option-icon{width:26px;height:26px;background:#B12948;border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;flex-shrink:0;}
+.phone-option-dot{width:6px;height:6px;background:#0CF900;border-radius:50%;}
+
+/* Tabs */
+.ac-tabs{display:flex;gap:6px;margin-bottom:12px;}
+.ac-tab{flex:1;padding:10px 0;font-size:11px;font-weight:600;border-radius:8px;border:1px solid #ccc;background:white;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition: all 0.2s;}
+.ac-tab svg{width:14px;height:14px;stroke:#888;fill:none;stroke-width:2;}
+.ac-tab.active{background:#B12948;color:white;border-color:#B12948;}
+.ac-tab.active svg{stroke:white;}
+
+/* Balance card */
+.balance-card{background:#B12948;border-radius:14px;padding:22px 18px;position:relative;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.18);margin-bottom:14px;}
+.bc-label{font-size:12px;color:rgba(255,255,255,.80);margin-bottom:4px;}
+.bc-amount{font-size:26px;font-weight:700;color:white;margin-bottom:4px;}
+.bc-valid{font-size:12px;color:rgba(255,255,255,.85);font-weight:300;}
+
+/* Action buttons */
+.ac-actions{display:flex;gap:10px;margin-bottom:18px;}
+.btn-trans{flex:1;padding:12px 0;border-radius:8px;border:1px solid #aaa;background:white;font-size:13px;font-weight: 500;}
+.btn-reload{flex:1;padding:12px 0;border-radius:8px;border:none;background:linear-gradient(90deg,#ED1C24 0%,#F38163 100%);color:white;font-size:13px;font-weight:600;}
+
+.ac-divider{border:none;border-top:1px solid rgba(0,0,0,.09);margin:0 -20px 14px;}
+.ac-pkgs-title{font-size:14px;font-weight:500;margin-bottom:12px;}
+.pkg-row{display:flex;align-items:center;justify-content:space-between;background:white;border-radius:12px;box-shadow:0 0 7px rgba(0,0,0,.09);padding:12px;margin-bottom:8px;}
+.pkg-row .pr-label{font-size:11px;color:#888;}
+.pkg-row .pr-name{font-size:13px;}
+.change-link{font-size:11px;font-weight:500;color:#ED1C24;}
+
+/* RIGHT SIDE */
+.right-col{flex:1;display:flex;flex-direction:column;gap:24px;}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.sec-head-title{font-size:17px;font-weight:500;}
+.sec-head-line{flex:1;height:1px;background:#ccc;}
+
+/* Quick reload */
+.reload-wrap{position:relative;}
+.reload-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.reload-chip{background:white;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,.10);padding:16px;font-size:15px;border-left:5px solid #B12948;display:flex;align-items:center;}
+.reload-chip.show-more-chip{border-left-color:transparent;background:rgba(215,170,185,0.28);color:#B12948;justify-content:center;cursor: pointer;}
+.reload-overlay{display:none;position:absolute;inset:-8px;background:rgba(255,255,255,0.92);backdrop-filter:blur(4px);border-radius:16px;z-index:20;padding:12px;}
+.reload-overlay.open{display:flex;flex-direction:column;}
+.reload-overlay-inner{background:white;border-radius:14px;box-shadow:0 4px 24px rgba(0,0,0,.18);padding:16px;}
+.reload-overlay-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.reload-overlay-title{font-size:14px;font-weight:600;color:#B12948;}
+.reload-overlay-close{width:26px;height:26px;border-radius:50%;background:#f0f0f0;border:none;}
+.reload-all-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.reload-all-chip{background:white;border-radius:10px;box-shadow:0 0 8px rgba(0,0,0,.10);padding:10px 6px;font-size:13px;border-left:4px solid #B12948;}
+
+/* Promo banner */
+.promo-banner{background:linear-gradient(135deg,#1a0a14 0%,#6b1030 60%,#B12948 100%);border-radius:18px;padding:28px;min-height:150px;}
+.promo-banner h2{font-size:20px;color:white;margin-bottom:8px;}
+.promo-banner p{font-size:13px;color:rgba(255,255,255,.88);line-height:1.4;}
+.promo-cta{margin-top:18px;background:#B12948;color:white;font-size:13px;font-weight:700;padding:10px 20px;border-radius:10px;border:none;cursor: pointer;}
+
+.h-divider{border:none;border-top:1px solid #ddd;margin:20px 0 28px;}
+
+/* ALL PACKAGES */
+.all-pkgs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.apkg-card{background:white;border-radius:16px;box-shadow:0 0 10px rgba(0,0,0,.09);padding:24px 12px;border-left:5px solid #B12948;display:flex;flex-direction:column;align-items:center;transition: transform 0.2s;}
+.apkg-card:hover{transform: translateY(-2px);}
+.apkg-icon-wrap svg{width:32px;height:32px;stroke:#B12948;fill:none;}
+.apkg-title{font-size:14px;font-weight:600;text-align:center;margin-top:4px;}
+.apkg-label{font-size:11px;background:rgba(177,41,72,.10);border-radius:6px;padding:3px 8px;margin-top:6px;}
+
+/* SERVICES */
+.services-box{background:white;border-radius:18px;box-shadow:0 0 10px rgba(0,0,0,.09);padding:20px;margin-bottom:20px;}
+.services-box-title{font-size:14px;font-weight: 600;color:#333;margin-bottom:14px;}
+.vas-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.vas-card{background:white;border-radius:12px;box-shadow:0 0 8px rgba(0,0,0,.08);padding:18px 12px;display:flex;flex-direction:column;align-items:center;cursor: pointer;}
+.vas-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:8px;}
+.vas-icon.purple{background:#EEF2FF;}.vas-icon.pink{background:#FDF2F8;}.vas-icon.red{background:#FFF1F2;}.vas-icon.amber{background:#FFFBEB;}
+.vas-label{font-size:13px;font-weight:500;}
+.box-showmore{text-align:right;color:#B12948;font-size:13px;font-weight:500;padding-top:12px;cursor: pointer;}
+
+/* Other services */
+.other-svc-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+.osvc-card{background:white;border-radius:14px;box-shadow:0 0 8px rgba(0,0,0,.08);padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.osvc-icon svg{width:30px;height:30px;stroke:#B12948;fill:none;}
+.osvc-title{font-size:14px;font-weight:700;margin-bottom:6px;}
+.osvc-desc覆{font-size:12px;color:#64748B;}
+
+/* International */
+.intl-box{background:white;border-radius:18px;box-shadow:0 0 10px rgba(0,0,0,.09);padding:20px;}
+.intl-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+.intl-card{border-radius:12px;outline:1.5px solid #E2E8F0;padding:18px;display:flex;gap:14px;}
+.intl-icon{width:44px;height:44px;background:rgba(230,0,126,0.06);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.intl-title{font-size:14px;font-weight:500;margin-bottom:4px;}
+.intl-desc{font-size:12px;color:#64748B;}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(177,41,72,0.35);backdrop-filter:blur(2px);z-index:500;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.manage-conn-card{width:90%;max-width:346px;background:white;border-radius:18px;padding:30px 20px;display:flex;flex-direction:column;align-items:center;position:relative;}
+.manage-conn-close{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;background:#f0f0f0;border:none;}
+.manage-conn-icon svg{width:30px;height:30px;stroke:#B12948;fill:none;}
+.manage-conn-btn{width:100%;height:40px;background:rgba(177,41,72,0.19);border-radius:8px;border:none;font-size:15px;}
+
+
+@media (min-width: 992px) {
+  .isp-header { padding: 0 40px; }
+  .topnav-hamburger { display: none; }
+  .nav-links { display: flex; }
+  
+  .page { flex-direction: row; }
+  
+  .sidebar { display: block; width: 240px; flex-shrink: 0; position: sticky; top: 90px; height: calc(100vh - 90px); overflow-y: auto; border-right: 1px solid #eee; border-bottom: none; }
+  
+  /* Centered and matching the max-width layout of the packages page */
+  .main { padding: 24px 40px 60px 40px; max-width: 1060px; width: 100%; margin: 0 auto; }
+  
+  .top-section { flex-direction: row; align-items: flex-start; gap: 32px; }
+  
+  /* Adjusted layout weights to fit beautifully within 1060px */
+  .account-card { width: 350px; flex-shrink: 0; }
+  
+  .ac-tab { font-size: 11px; }
+  
+  .all-pkgs-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .apkg-card { padding: 32px 18px 24px; }
+  
+  .vas-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .other-svc-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .intl-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- STILL / STICKY PORTAL NAVIGATION HEADER -->
+<header class="isp-header">
+  <div class="nav-banner">
+    <div class="brand-logo">
+      <div class="topnav-hamburger" onclick="toggleSidebar()">&#9776;</div>
+      <img src="logo.png" alt="Dialog Logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
+      <svg id="logoFallback" style="display:none;" width="108" height="34" viewBox="0 0 108 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 4C4.686 4 2 8.477 2 14s2.686 10 6 10c1.5 0 2.9-.8 4-2.1V23h3V5h-3v2.1C10.9 4.8 9.5 4 8 4z" fill="#E6000F"/>
+        <circle cx="22" cy="7" r="5" fill="#F5A623"/>
+        <circle cx="22" cy="7" r="2.5" fill="#E6000F"/>
+        <text x="32" y="22" font-family="'Inter',Arial Black,sans-serif" font-size="17" font-weight="900" fill="#E6000F">dialog</text>
+      </svg>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#">Mobile</a></li>
+        <li><a href="#">Wi-Fi</a></li>
+        <li><a href="package.html">Packages</a></li> 
+        <li><a href="#">Television</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Business</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+      </button>
+      <div class="profile-avatar" style="display: flex; align-items: center; justify-content: center; font-size: 18px;">👤</div>
+      
+      <div class="lang-dropdown-wrap">
+        <div class="lang-selector" id="langBtn" onclick="toggleLang()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langLabel">En</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="lang-menu" id="langMenu">
+          <div class="lang-option active" onclick="selectLang('En')">🇬🇧 English</div>
+          <div class="lang-option" onclick="selectLang('සිං')">🇱🇰 සිංහල</div>
+          <div class="lang-option" onclick="selectLang('ත')">🇱🇰 தமிழ்</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <aside class="sidebar" id="sidebarMenu">
+    <div class="sidebar-heading">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#BC254B" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Account Summary
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#"><span class="sicon">👤</span> My profile</a>
+      <a href="#"><span class="sicon">💳</span> Pay/Reload</a>
+      <a href="package.html"><span class="sicon">📦</span> Packages</a> 
+      <a href="#" onclick="openManageConn(event)"><span class="sicon">🔗</span> Manage Connection</a>
+      <a href="#"><span class="sicon">⭐</span> Starpoint</a>
+      <a href="#"><span class="sicon">❓</span> FAQs</a>
+      <a href="#"><span class="sicon">🎧</span> Support</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <p class="timestamp">Here's info as at 01:21 PM, 23 Jun</p>
+
+    <div class="top-section">
+      <!-- Account Card -->
+      <div class="account-card">
+        <div class="ac-inner">
+          <div class="ac-welcome">
+            <div class="wlabel">Welcome Back !</div>
+            <div class="wname">Mr. Dilan Perera</div>
+          </div>
+
+          <!-- Phone row with dropdown -->
+          <div class="ac-phone" id="phoneRow" onclick="togglePhoneDropdown(event)">
+            <div class="ac-phone-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div class="ac-phone-info">
+              <div class="num" id="activeNum">0771096525</div>
+              <div class="status"><span class="dot-green"></span><span id="activeStat">Connected</span></div>
+            </div>
+            <div class="ac-phone-type"><span id="activeType">Prepaid</span> <span class="arr" id="phoneArr">▾</span></div>
+            <div class="phone-dropdown" id="phoneDropdown" onclick="event.stopPropagation()">
+              <div class="phone-option selected" onclick="selectPhone('0771096525','Prepaid','Connected')">
+                <div class="phone-option-icon">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;">0771096525</div>
+                  <div style="font-size:11px;color:#888;display:flex;align-items:center;gap:4px;margin-top:1px;"><span class="phone-option-dot"></span>Connected · Prepaid</div>
+                </div>
+              </div>
+              <div class="phone-option" onclick="selectPhone('0712345678','Postpaid','Active')">
+                <div class="phone-option-icon" style="background:#777;">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;">0712345678</div>
+                  <div style="font-size:11px;color:#888;margin-top:1px;">Postpaid · Active</div>
+                </div>
+              </div>
+              <div class="phone-option" style="color:#B12948;font-weight:600;font-size:12px;justify-content:center;padding:12px;">
+                + Add Number
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="ac-tabs">
+            <button class="ac-tab active" onclick="switchTab(this,'money')">
+              MONEY
+            </button>
+            <button class="ac-tab" onclick="switchTab(this,'data')">
+              DATA
+            </button>
+            <button class="ac-tab" onclick="switchTab(this,'voice')">
+              VOICE
+            </button>
+            <button class="ac-tab" onclick="switchTab(this,'sms')">
+              SMS
+            </button>
+          </div>
+
+          <div class="balance-card">
+            <div class="bc-label" id="balLabel">Prepaid Balance</div>
+            <div class="bc-amount" id="balAmount">Rs. 13.70</div>
+            <div class="bc-valid" id="balValid">Valid till 07 Jun 2027</div>
+          </div>
+
+          <div class="ac-actions">
+            <button class="btn-trans">TRANSACTION</button>
+            <button class="btn-reload">RELOAD</button>
+          </div>
+          <hr class="ac-divider">
+          <div class="ac-pkgs-title">My packages</div>
+          <div class="pkg-row">
+            <div><div class="pr-label">Tariff plan</div><div class="pr-name"><b>1 FOR 1</b> plan</div></div>
+            <span class="change-link">CHANGE</span>
+          </div>
+          <div class="pkg-row">
+            <div><div class="pr-label">Tariff plan</div><div class="pr-name"><b>1 FOR 1</b> plan</div></div>
+            <span class="change-link">CHANGE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="right-col">
+        <div class="promo-wrap">
+          <div class="sec-head">
+            <span class="sec-head-title">Promotions</span>
+            <div class="sec-head-line"></div>
+          </div>
+          <div class="promo-banner">
+            <h2>Unleash Unlimited 5G</h2>
+            <p>Experience ultra-high speeds and seamless connectivity. Upgrade your plan today.</p>
+            <button class="promo-cta">CLAIM OFFER</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-head">
+            <span class="sec-head-title">Quick reload</span>
+            <div class="sec-head-line"></div>
+          </div>
+          <div class="reload-wrap">
+            <div class="reload-grid">
+              <div class="reload-chip">Rs 50</div>
+              <div class="reload-chip">Rs 100</div>
+              <div class="reload-chip">Rs 150</div>
+              <div class="reload-chip show-more-chip" onclick="openReloadOverlay()">Show More</div>
+            </div>
+            <div class="reload-overlay" id="reloadOverlay">
+              <div class="reload-overlay-inner">
+                <div class="reload-overlay-header">
+                  <span class="reload-overlay-title">Select Reload Amount</span>
+                  <button class="reload-overlay-close" onclick="closeReloadOverlay()">✕</button>
+                </div>
+                <div class="reload-all-grid">
+                  <div class="reload-all-chip">Rs 50</div>
+                  <div class="reload-all-chip">Rs 100</div>
+                  <div class="reload-all-chip">Rs 150</div>
+                  <div class="reload-all-chip">Rs 200</div>
+                  <div class="reload-all-chip">Rs 300</div>
+                  <div class="reload-all-chip">Rs 500</div>
+                  <div class="reload-all-chip">Rs 750</div>
+                  <div class="reload-all-chip">Rs 1000</div>
+                  <div class="reload-all-chip">Rs 2000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL PACKAGES -->
+    <hr class="h-divider">
+    <div style="margin-bottom:24px;">
+      <div class="sec-head">
+        <span class="sec-head-title" style="font-size:18px;">All Packages</span>
+        <div class="sec-head-line"></div>
+      </div>
+      <div class="all-pkgs-grid">
+        <div class="apkg-card">
+          <div class="apkg-icon-wrap"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+          <div class="apkg-title">My Package</div>
+          <div class="apkg-label">Active</div>
+        </div>
+        <div class="apkg-card">
+          <div class="apkg-icon-wrap"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg></div>
+          <div class="apkg-title">Data packages</div>
+          <div class="apkg-label">4G / 5G</div>
+        </div>
+        <div class="apkg-card">
+          <div class="apkg-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13"/><ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M21 6v6"/></svg></div>
+          <div class="apkg-title">Combo<br>packages</div>
+          <div class="apkg-label">Data + Voice</div>
+        </div>
+        <div class="apkg-card">
+          <div class="apkg-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.8-1.8a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="apkg-title">Voice<br>Packages</div>
+          <div class="apkg-label">Calls</div>
+        </div>
+        <div class="apkg-card">
+          <div class="apkg-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div class="apkg-title">IDD Packages</div>
+          <div class="apkg-label">International</div>
+        </div>
+        <div class="apkg-card">
+          <div class="apkg-icon-wrap"><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21 4 19 4a2 2 0 0 0-2 2l-3.5 3.5L5.8 7.2C4.15 5.75 3 6 3 8c0 1 .5 2 1 2.5l3.5 3.5-3 3 1.5 1.5L9 16l3.5 3.5c.5.5 1.5 1 2.5 1 2 0 2.25-1.15.8-1.3z"/></svg></div>
+          <div class="apkg-title">Roaming<br>Packages</div>
+          <div class="apkg-label">Travel</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <hr class="h-divider">
+    <div style="margin-bottom:8px;">
+      <div class="sec-head"><span class="sec-head-title" style="font-size:18px;">Services</span><div class="sec-head-line"></div></div>
+    </div>
+
+    <div class="services-box">
+      <div class="services-box-title">Value added services</div>
+      <div class="vas-grid">
+        <div class="vas-card"><div class="vas-icon purple">🔭</div><div class="vas-label">Explore</div></div>
+        <div class="vas-card"><div class="vas-icon pink">🏆</div><div class="vas-label">Sports</div></div>
+        <div class="vas-card"><div class="vas-icon red">📰</div><div class="vas-label">News</div></div>
+        <div class="vas-card"><div class="vas-icon amber">🌿</div><div class="vas-label">Life Style</div></div>
+      </div>
+      <div id="vasExtra" style="display:none;margin-top:10px;">
+        <div class="vas-grid">
+          <div class="vas-card"><div class="vas-icon purple">🎵</div><div class="vas-label">Music</div></div>
+          <div class="vas-card"><div class="vas-icon pink">🎮</div><div class="vas-label">Gaming</div></div>
+          <div class="vas-card"><div class="vas-icon red">📺</div><div class="vas-label">Video</div></div>
+          <div class="vas-card"><div class="vas-icon amber">📚</div><div class="vas-label">Education</div></div>
+        </div>
+      </div>
+      <div class="box-showmore" id="vasMoreBtn" onclick="toggleVas()">Show More</div>
+    </div>
+
+    <div class="services-box">
+      <div class="services-box-title">Other services</div>
+      <div class="other-svc-grid">
+        <div class="osvc-card">
+          <div class="osvc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg></div>
+          <div class="osvc-title">Share Credit</div>
+          <div class="osvc-desc">Transfer credit to any Dialog number instantly</div>
+        </div>
+        <div class="osvc-card">
+          <div class="osvc-icon"><svg viewBox="0 0 24 24"><polyline points="17 11 21 7 17 3"/><path d="M21 7H3"/><polyline points="7 21 3 17 7 13"/><path d="M3 17h18"/></svg></div>
+          <div class="osvc-title">Upgrade to Postpaid</div>
+          <div class="osvc-desc">Enjoy more benefits with our postpaid plans</div>
+        </div>
+        <div class="osvc-card">
+          <div class="osvc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#B12948" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <path d="M12 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H12"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <div class="osvc-title">Auto Loan</div>
+          <div class="osvc-desc">Emergency credit when you need it most</div>
+        </div>
+        <div class="osvc-card">
+          <div class="osvc-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div class="osvc-title">Dialog Offers</div>
+          <div class="osvc-desc">Exclusive deals curated just for you</div>
+        </div>
+        <div class="osvc-card">
+          <div class="osvc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 12h20M2 8h5M17 8h5M2 16h5M17 16h5"/></svg></div>
+          <div class="osvc-title">Scratch Cards</div>
+          <div class="osvc-desc">Top up your account with ease</div>
+        </div>
+        <div class="osvc-card">
+          <div class="osvc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="osvc-title">Parental Control</div>
+          <div class="osvc-desc">Keep your family safe online with Suraksha</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="h-divider">
+    <div style="margin-bottom:12px;">
+      <div class="sec-head"><span class="sec-head-title" style="font-size:18px;">International Services</span><div class="sec-head-line"></div></div>
+    </div>
+    <div class="intl-box">
+      <div class="intl-grid">
+        <div class="intl-card">
+          <div class="intl-icon">🌐</div>
+          <div><div class="intl-title">Global Roaming</div><div class="intl-desc">Stay connected in over 150 countries with seamless network switching.</div></div>
+        </div>
+        <div class="intl-card">
+          <div class="intl-icon">📲</div>
+          <div><div class="intl-title">IDD Calling</div><div class="intl-desc">Premium clarity voice calls at the lowest international rates available.</div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="manageConnModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="manage-conn-card">
+    <button class="manage-conn-close" onclick="document.getElementById('manageConnModal').classList.remove('open')">✕</button>
+    <div class="manage-conn-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <line x1="19" y1="8" x2="19" y2="14"/>
+        <line x1="22" y1="11" x2="16" y2="11"/>
+      </svg>
+    </div>
+    <button class="manage-conn-btn">Manage Connections</button>
+  </div>
+</div>
+
+<script>
+// Toggle Sidebar for mobile view
+function toggleSidebar() {
+  document.getElementById('sidebarMenu').classList.toggle('active');
+}
+
+// Tab switching
+const tabData = {
+  money:{ label:'Prepaid Balance', amount:'Rs. 13.70', valid:'Valid till 07 Jun 2027' },
+  data: { label:'Data Balance',    amount:'4.2 GB',    valid:'Valid till 30 Jun 2027' },
+  voice:{ label:'Voice Balance',   amount:'120 Min',   valid:'Valid till 15 Jun 2027' },
+  sms:  { label:'SMS Balance',     amount:'50 SMS',    valid:'Valid till 30 Jun 2027' },
+};
+function switchTab(btn, type) {
+  document.querySelectorAll('.ac-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const d = tabData[type];
+  document.getElementById('balLabel').textContent = d.label;
+  document.getElementById('balAmount').textContent = d.amount;
+  document.getElementById('balValid').textContent = d.valid;
+}
+
+// Phone dropdown
+function togglePhoneDropdown(e) {
+  e.stopPropagation();
+  const dd = document.getElementById('phoneDropdown');
+  const arr = document.getElementById('phoneArr');
+  const open = dd.classList.toggle('open');
+  arr.classList.toggle('open', open);
+}
+function selectPhone(num, type, stat) {
+  document.getElementById('activeNum').textContent = num;
+  document.getElementById('activeType').textContent = type;
+  document.getElementById('activeStat').textContent = stat;
+  document.getElementById('phoneDropdown').classList.remove('open');
+  document.getElementById('phoneArr').classList.remove('open');
+  document.querySelectorAll('.phone-option').forEach(o => o.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+}
+document.addEventListener('click', () => {
+  document.getElementById('phoneDropdown').classList.remove('open');
+  document.getElementById('phoneArr').classList.remove('open');
+});
+
+// Language dropdown logic
+function toggleLang() { document.getElementById('langMenu').classList.toggle('open'); }
+function selectLang(code) {
+  document.getElementById('langLabel').textContent = code;
+  document.getElementById('langMenu').classList.remove('open');
+  document.querySelectorAll('.lang-option').forEach(o => o.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+document.addEventListener('click', e => {
+  if (!document.querySelector('.lang-dropdown-wrap').contains(e.target))
+    document.getElementById('langMenu').classList.remove('open');
+});
+
+// Quick reload overlay
+function openReloadOverlay() { document.getElementById('reloadOverlay').classList.add('open'); }
+function closeReloadOverlay() { document.getElementById('reloadOverlay').classList.remove('open'); }
+
+// VAS show more
+function toggleVas() {
+  const el = document.getElementById('vasExtra');
+  const btn = document.getElementById('vasMoreBtn');
+  const open = el.style.display === 'none';
+  el.style.display = open ? 'block' : 'none';
+  btn.textContent = open ? 'Show Less' : 'Show More';
+}
+
+// Manage connections modal
+function openManageConn(e) {
+  e.preventDefault();
+  document.getElementById('manageConnModal').classList.add('open');
+}
+</script>
+</body>
+</html>

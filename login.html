@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dialog Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-[#1C1B1B] md:bg-[linear-gradient(270deg,rgba(138,56,245,0.16)_0%,rgba(177,41,72,0.19)_100%)] min-h-screen flex items-center justify-center p-0 md:p-6 overflow-x-hidden">
+
+  <div class="block md:hidden w-[402px] h-[874px] bg-white rounded-[32px] overflow-hidden flex flex-col justify-between relative pb-10 shadow-2xl mx-auto">
+    <div class="w-full h-[47px] flex justify-between items-center px-8 pt-3 select-none">
+      <span class="text-[14px] font-semibold text-black tracking-tight">11:30</span>
+      <div class="flex items-center gap-1.5">
+        <div class="w-4 h-3 bg-black opacity-80 rounded-[1px]"></div>
+        <div class="w-4 h-3.5 bg-black opacity-80 rounded-[1px]"></div>
+        <div class="w-[22px] h-[11px] border border-black rounded-[3px] p-[1px] flex items-center">
+          <div class="h-full w-[15px] bg-black rounded-[1px]"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full px-[15px] flex flex-col items-center flex-grow">
+      <div class="flex gap-2 mt-4 mb-8">
+        <div class="w-[67px] h-[5px] bg-[#8A38F5] rounded-full"></div>
+        <div class="w-[67px] h-[5px] border border-black rounded-full"></div>
+      </div>
+      
+      <div class="w-[153px] h-[50px] mb-8 flex items-center justify-center">
+        <img src="logo.png" alt="Dialog Logo" class="max-w-full max-h-full object-contain" />
+      </div>
+      
+      <div class="w-[371px] h-[154px] rounded-[24px] overflow-hidden mb-8 shadow-sm">
+        <img src="main.jpeg" alt="Dialog Graphic" class="w-full h-full object-cover" />
+      </div>
+      
+      <p class="w-[336px] text-[14px] text-black text-left font-normal leading-[20px] mb-8">
+        Enter the Dialog mobile number / email address you signed up with
+      </p>
+
+      <div class="w-[371px] h-[44px] relative mb-10">
+        <input 
+          type="text" 
+          id="mobile_input"
+          placeholder=" " 
+          class="peer w-full h-full border border-black rounded-[12px] px-[13px] pt-1 text-[14px] text-black bg-transparent outline-none focus:border-[#8A38F5] transition-all" 
+        />
+        <label 
+          for="mobile_input" 
+          class="absolute left-[13px] top-1/2 -translate-y-1/2 text-[14px] text-[#B278B9] font-normal pointer-events-none transition-all bg-white px-1
+                 peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-[#8A38F5]
+                 peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-[12px]">
+          Dialog mobile number or email address
+        </label>
+      </div>
+
+      <a href="OTP.html" class="w-[206px] h-[38px] bg-gradient-to-r from-[#D7A3E0] to-[#BC86C4] rounded-[18px] shadow-[0px_8px_15px_rgba(177,120,185,0.45)] text-white text-[14px] font-bold mb-8 flex items-center justify-center hover:opacity-90 transition-opacity">
+        CONTINUE
+      </a>
+      
+      <a href="#" class="text-[#8A38F5] text-[12px] font-semibold">Don't have a Dialog ID?</a>
+    </div>
+    <div class="w-full flex justify-center pt-2">
+      <span class="bg-[#FDB933]/20 px-4 py-1.5 rounded-[10px] text-black text-[12px] font-medium">How do I login?</span>
+    </div>
+  </div>
+
+
+  <main class="hidden md:grid w-[1363px] h-[962px] bg-white rounded-[32px] shadow-[0px_0px_10px_#692372] overflow-hidden grid-cols-12 items-center p-16 relative">
+    
+    <div class="col-span-6 flex flex-col items-center max-w-[548px] mx-auto w-full h-full justify-center">
+      <div class="flex gap-4 mb-10">
+        <div class="w-[122px] h-[10px] bg-[#4B1393] rounded-full"></div>
+        <div class="w-[122px] h-[10px] border border-black rounded-full"></div>
+      </div>
+      
+      <div class="w-[330px] h-[109px] mb-12 flex items-center justify-center">
+        <img src="logo.png" alt="Dialog Logo" class="max-w-full max-h-full object-contain" />
+      </div>
+      
+      <h1 class="text-[24px] font-medium text-black text-center leading-[34px] mb-12 max-w-[325px]">
+        Enter the Dialog mobile number / email address you signed up with
+      </h1>
+
+      <div class="w-[548px] h-[60px] relative mb-10">
+        <input 
+          type="text" 
+          id="desktop_input"
+          placeholder=" " 
+          class="peer w-full h-full border-[1.5px] border-black rounded-[24px] px-6 pt-2 text-[16px] text-black bg-transparent outline-none focus:border-[#4B1393] transition-all" 
+        />
+        <label 
+          for="desktop_input" 
+          class="absolute left-[20px] top-1/2 -translate-y-1/2 text-[14px] text-[#B278B9] font-normal pointer-events-none transition-all bg-white px-2
+                 peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-[#4B1393]
+                 peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-[12px]">
+          Dialog mobile number or email address
+        </label>
+      </div>
+
+      <a href="OTP.html" class="w-[238px] h-[43px] bg-[rgba(161,85,171,0.51)] rounded-[18px] shadow-[0px_8px_10px_rgba(177,120,185,0.50)] text-white text-[20px] font-bold mb-10 flex items-center justify-center hover:opacity-95 transition-opacity">
+        CONTINUE
+      </a>
+      
+      <a href="#" class="text-[#8A38F5] text-[20px] font-medium underline mb-16">Don't have a Dialog ID?</a>
+      <span class="bg-[rgba(253,185,51,0.21)] px-8 py-2 rounded-[10px] text-black text-[16px] font-medium underline">How do I login?</span>
+    </div>
+
+    <div class="col-span-6 h-full flex items-center justify-end">
+      <div class="w-[651px] h-[848px] rounded-[24px] overflow-hidden shadow-lg">
+        <img src="main.jpeg" alt="Dialog Large Graphic" class="w-full h-full object-cover" />
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
